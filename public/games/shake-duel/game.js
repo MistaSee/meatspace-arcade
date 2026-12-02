@@ -1,4 +1,4 @@
-// Shakedown at the OK Corral (called Shake Duel until 2 December 2026): tilt to dodge, then shake, tap, twist or flip the phone to cast a spell,
+// A Fistful of Fireballs (called Shake Duel until 2 December 2026): tilt to dodge, then shake, tap, twist or flip the phone to cast a spell,
 // against a ladder of grotesque opponents who each fight dirty in their own way.
 import { COPY, pick, fill } from './copy.js';
 import { createMotion, createSound, buzz } from '../../shared/motion.js';
