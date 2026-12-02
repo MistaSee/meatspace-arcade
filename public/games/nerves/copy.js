@@ -1,14 +1,18 @@
-// Every word the player sees in Nerves. It is a lie-detector chart: typed, clipped, official.
+// Every word the player sees in Flesh Pump (called Nerves until 2 December 2026). It is a lie-detector chart: typed, clipped, official.
 
 export const COPY = {
-  title: 'NERVES',
-  rule: 'Two players. A fingertip each on the back camera. The first heart to climb {rise} beats loses. No touching.',
+  title: 'FLESH PUMP',
+  rule: 'Two players. A phone each. First to reach {rise} beats a minute above their resting pulse loses. No touching.',
+  how: 'One fingertip over the camera AND the lamp. The lamp shines through you. The camera watches your flesh pump squeeze bio fluid past the lens and calculates your unique biological rhythm. Gross.',
+  lens: 'LENS',
+  lamp: 'LAMP',
+  figure: 'FIG. 1 — CORRECT FINGER PLACEMENT.',
   warm: 'The lamp gets warm. Lift off if it bothers you.',
   start: 'TAP TO BEGIN',
   subject: 'SUBJECT: YOU',
   chart: 'CHART No. {n}',
   perMinute: 'BEATS A MINUTE',
-  noFinger: 'FINGERTIP OVER THE BACK CAMERA',
+  noFinger: 'ONE FINGERTIP OVER LENS AND LAMP',
   finding: 'FINDING YOUR PULSE',
   gently: 'HOLD STILL. PRESS GENTLY.',
   resting: 'RESTING',

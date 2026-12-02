@@ -1,6 +1,6 @@
-// Nerves: a duel fought with your own heartbeat.
+// Flesh Pump (called Nerves until 2 December 2026): a duel fought with your own heartbeat.
 //
-// Each player rests a fingertip over the back camera of their own phone. The lamp lights the
+// Each player rests one fingertip over the back camera and the lamp of their own phone. The lamp lights the
 // fingertip, the camera watches it dim a little with every beat, and the phone draws the pulse
 // like a lie detector. Once it has your resting rate, the round starts: the other player may do
 // anything except touch you. The first heart to climb fifteen beats a minute loses.
@@ -373,14 +373,52 @@ function verdict() {
   type(sub, W / 2, H * 0.52 + size * 0.62 + 34, 15, INK.type, 'center');
 }
 
+// Fig. 1 on the title card: where the fingertip goes. The labels are drawn here, not baked into the picture.
+const figure = new Image();
+figure.src = 'art/finger-placement.webp';
+const LENS_AT = [0.39, 0.6], LAMP_AT = [0.6, 0.44];   // the bottom of the lens and the top of the lamp, as fractions of the picture
+
+// How tall typed() would make this text, without drawing it.
+function typedHeight(str, width, size) {
+  g.font = `${size}px ${TYPE}`;
+  let lines = 0, line = '';
+  for (const word of str.split(' ')) {
+    if (line && g.measureText(line + ' ' + word).width > width) { lines++; line = word; }
+    else line = line ? line + ' ' + word : word;
+  }
+  return (lines + (line ? 1 : 0)) * size * 1.45;
+}
+
 function titleCard() {
-  hammered(COPY.title, W / 2, H * 0.26, Math.min(W * 0.2, H * 0.12));
+  const titleSize = Math.min(W * 0.15, H * 0.08), wide = W - 48;
+  const top = 64 + titleSize / 2;                  // clear of the chart's header
+  hammered(COPY.title, W / 2, top, titleSize);
   g.fillStyle = INK.type;
-  g.fillRect(W * 0.2, H * 0.26 + Math.min(W * 0.2, H * 0.12) * 0.62, W * 0.6, 1.5);
-  let y = typed(fill(COPY.rule, { rise: RISE }), W / 2, H * 0.43, W - 56, 17, INK.type, 'center');
-  typed(COPY.warm, W / 2, y + 16, W - 56, 13, INK.type, 'center');
-  if (blink()) type(COPY.start, W / 2, H * 0.8, 18, INK.red, 'center');
-  if (S.note) typed(S.note, W / 2, H * 0.88, W - 48, 14, INK.red, 'center');
+  g.fillRect(W * 0.2, top + titleSize * 0.62, W * 0.6, 1.5);
+  let y = typed(fill(COPY.rule, { rise: RISE }), W / 2, top + titleSize * 1.25, wide, 14, INK.type, 'center');
+  // The figure gets whatever room the words below it leave.
+  const words = typedHeight(COPY.figure, wide, 10) + typedHeight(COPY.how, wide, 13) + typedHeight(COPY.warm, wide, 12) + 30;
+  const side = clamp(Math.min(W * 0.84, H * 0.94 - 60 - words - y), 60, 380);
+  const fx = (W - side) / 2, fy = y;
+  if (figure.complete && figure.naturalWidth) {
+    g.drawImage(figure, fx, fy, side, side);       // its paper is matched to the chart's and fades at the edges
+    g.strokeStyle = INK.type;
+    g.lineWidth = 1;
+    g.beginPath();
+    g.moveTo(fx + side * 0.18, fy + side * 0.86);
+    g.lineTo(fx + side * LENS_AT[0], fy + side * LENS_AT[1]);
+    g.moveTo(fx + side * 0.82, fy + side * 0.15);
+    g.lineTo(fx + side * LAMP_AT[0], fy + side * LAMP_AT[1]);
+    g.stroke();
+    type(COPY.lens, fx + side * 0.18, fy + side * 0.91, 12, INK.type, 'center');
+    type(COPY.lamp, fx + side * 0.82, fy + side * 0.1, 12, INK.red, 'center');
+  }
+  y = typed(COPY.figure, W / 2, fy + side + 8, wide, 10, INK.type, 'center');
+  y = typed(COPY.how, W / 2, y + 8, wide, 13, INK.type, 'center');
+  y = typed(COPY.warm, W / 2, y + 6, wide, 12, INK.type, 'center');
+  const startY = Math.min(H * 0.94, y + 56);
+  if (blink()) type(COPY.start, W / 2, startY, 18, INK.red, 'center');
+  if (S.note) typed(S.note, W / 2, startY + 22, W - 48, 12, INK.red, 'center');
 }
 
 function draw() {

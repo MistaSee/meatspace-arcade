@@ -1,8 +1,8 @@
-// Every word the player sees in Shake Duel lives here.
+// Every word the player sees in Shakedown at the OK Corral (called Shake Duel until 2 December 2026) lives here.
 // {curly} words are filled in by the game.
 
 export const COPY = {
-  title: 'Shake Duel',
+  title: 'Shakedown at the OK Corral',
   pitch: 'Eleven revolting opponents. Four kinds of magic. One phone and your whole arm.',
   how: [
     'When a blow comes in, tilt the phone the way the arrow points to dodge.',
