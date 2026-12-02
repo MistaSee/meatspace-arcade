@@ -9,7 +9,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import QRCode from 'qrcode';
 
-const BASE = (process.env.PUBLIC_BASE || 'https://techsavage.co.uk/arcade/').replace(/\/?$/, '/');
+const ARCADE_BASE = 'https://techsavage.co.uk/arcade/';
+const STANDALONE_BASE = 'https://mistasee.github.io/meatspace-arcade/';
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public', 'qr');
 
 const CODES = {
@@ -22,12 +23,13 @@ const CODES = {
 
 await mkdir(OUT, { recursive: true });
 for (const [name, page] of Object.entries(CODES)) {
-  const svg = await QRCode.toString(BASE + page, {
+  const base = (process.env.PUBLIC_BASE || (['fetchquest', 'fistful', 'flesh-pump'].includes(name) ? ARCADE_BASE : STANDALONE_BASE)).replace(/\/?$/, '/');
+  const svg = await QRCode.toString(base + page, {
     type: 'svg',
     errorCorrectionLevel: 'M',
     margin: 4,
     color: { dark: '#000000', light: '#ffffff' },
   });
   await writeFile(path.join(OUT, `${name}.svg`), svg);
-  console.log(`${name}.svg → ${BASE + page}`);
+  console.log(`${name}.svg → ${base + page}`);
 }
