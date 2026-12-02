@@ -1,8 +1,8 @@
-// Every word the player sees in The Goblin King Demands lives here.
+// Every word the player sees in Fetchquest lives here.
 // {curly} words are filled in by the game.
 
 export const COPY = {
-  title: 'The Goblin King Demands',
+  title: 'Fetchquest',
   pitch: 'He wants things. Real things. From your actual house. Now.',
   how: [
     'The King names a colour. Run and find something that colour.',

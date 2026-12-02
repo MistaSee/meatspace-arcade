@@ -1,4 +1,4 @@
-// The Goblin King Demands: he names a colour, you run and find something that colour
+// Fetchquest: he names a colour, you run and find something that colour
 // and fill the ring with it. Sometimes he wants a twirl, a bow or a jump as well.
 import { COPY } from './copy.js';
 import { createMotion, buzz } from '../../shared/motion.js';
