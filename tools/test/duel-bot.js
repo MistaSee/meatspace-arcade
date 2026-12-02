@@ -1,4 +1,4 @@
-// A pretend phone that plays Shake Duel, for automated checks.
+// A pretend phone that plays Fistful of Fireballs, for automated checks.
 // In the browser console on the local server:  await import('/__test/duel-bot.js')
 //   __bot.mode   'good' (dodges, picks the best move) | 'bad' (never dodges) | 'random' | 'dither' (never attacks)
 //   __bot.force  'shake' | 'tap' | 'twist' | 'flip' to always use one move

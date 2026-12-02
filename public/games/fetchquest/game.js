@@ -9,7 +9,7 @@ import { mountOver, titleHall } from '../../shared/screens.js';
 import { $, pick, fill, art, applyCopy, setPrompt, say, pop, flash, hearts, setScore, everyFrame, clamp } from '../../shared/juice.js';
 
 // ---------- rules ----------
-const GAME = 'goblin-king';
+const GAME = 'fetchquest';
 const TANTRUMS = 3;
 const FIRST_TIME = 22;        // seconds for the first demand
 const LAST_TIME = 9;          // it never gets shorter than this

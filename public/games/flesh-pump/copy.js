@@ -1,4 +1,4 @@
-// Every word the player sees in Flesh Pump (called Nerves until 2 December 2026). It is a lie-detector chart: typed, clipped, official.
+// Every word the player sees in Flesh Pump. It is a lie-detector chart: typed, clipped, official.
 
 export const COPY = {
   title: 'FLESH PUMP',

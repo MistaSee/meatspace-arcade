@@ -1,4 +1,4 @@
-// A Fistful of Fireballs (called Shake Duel until 2 December 2026): tilt to dodge, then shake, tap, twist or flip the phone to cast a spell,
+// Fistful of Fireballs: tilt to dodge, then shake, tap, twist or flip the phone to cast a spell,
 // against a ladder of grotesque opponents who each fight dirty in their own way.
 import { COPY, pick, fill } from './copy.js';
 import { createMotion, createSound, buzz } from '../../shared/motion.js';
@@ -7,7 +7,7 @@ import { getHall, submitScore, renderHall, rememberName, savedName } from '../..
 import { createFx } from '../../shared/fx.js';
 
 // ---------- rules ----------
-const GAME = 'shake-duel';
+const GAME = 'fistful';
 const MAX_HEARTS = 3;
 const DODGE_TILT = 10;        // degrees of tilt that count as a dodge
 const SHAKE_FLOOR = 4;        // m/s² of movement that doesn't count as shaking

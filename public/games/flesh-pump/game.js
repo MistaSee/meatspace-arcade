@@ -1,4 +1,4 @@
-// Flesh Pump (called Nerves until 2 December 2026): a duel fought with your own heartbeat.
+// Flesh Pump: a duel fought with your own heartbeat.
 //
 // Each player rests one fingertip over the back camera and the lamp of their own phone. The lamp lights the
 // fingertip, the camera watches it dim a little with every beat, and the phone draws the pulse
@@ -475,8 +475,8 @@ canvas.addEventListener('pointerdown', async () => {
   else if ((S.stage === 'cracked' || S.stage === 'held' || S.stage === 'lifted') && S.t > 1.2) again();
 });
 
-// For checking from the console: nerves.fake(72) pretends a finger with that pulse is on the camera.
-window.nerves = {
+// For checking from the console: fleshPump.fake(72) pretends a finger with that pulse is on the camera.
+window.fleshPump = {
   S, pulse,
   fake(bpm, finger = true) { S.fake = bpm === null ? null : { bpm, finger }; },
   tap() { canvas.dispatchEvent(new Event('pointerdown')); },

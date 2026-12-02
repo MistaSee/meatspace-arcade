@@ -38,8 +38,8 @@ const BASE = (process.env.PUBLIC_BASE || `http://${lanAddress()}:${PORT}`).repla
 // Each game's scoreboard, and whether a lower score is better (a race time) or worse.
 const GAMES = {
   'egg-race': { lowerIsBetter: true },
-  'shake-duel': { lowerIsBetter: false },
-  'goblin-king': { lowerIsBetter: false },
+  'fistful': { lowerIsBetter: false },
+  'fetchquest': { lowerIsBetter: false },
   'ghost-census': { lowerIsBetter: false },
   'biscuit-siege': { lowerIsBetter: false },
   'room-rumble': { lowerIsBetter: false },
@@ -71,7 +71,7 @@ const TYPES = {
 let scores = [];
 try {
   const raw = JSON.parse(await readFile(SCORES_FILE, 'utf8'));
-  if (Array.isArray(raw)) scores = raw;
+  if (Array.isArray(raw)) scores = raw.map(s => ({ ...s, game: ({ 'shake-duel': 'fistful', 'goblin-king': 'fetchquest', 'nerves': 'flesh-pump' })[s.game] || s.game }));
 } catch { /* no scores yet */ }
 
 let writing = Promise.resolve();
