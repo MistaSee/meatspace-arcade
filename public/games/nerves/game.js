@@ -87,7 +87,7 @@ function update(dt, now) {
   S.clock += dt;
   S.shake = Math.max(0, S.shake - dt * 1.6);
   S.beat = Math.max(0, S.beat - dt * 5);
-  const running = S.stage === 'finger' || S.stage === 'rest' || S.stage === 'go';
+  const running = S.stage === 'finger' || S.stage === 'go';
   if (running) {
     read(dt, now);
     S.scroll += SPEED * dt;
@@ -103,13 +103,12 @@ function update(dt, now) {
     else if (!S.finger || pulse.steady < 0.25) { S.steadyFor = 0; S.seen = []; }
     if (!S.finger) S.shown = 0;
     if (S.steadyFor >= LOCK) {
+      // Resting rate taken: the duel starts straight away.
       S.rest = median(S.seen);
       S.shown = S.rest;
-      to('rest');
-      sfx.play('bell', { volume: 0.6 });
+      to('go');
+      sfx.play('bell', { volume: 0.9 });
     }
-  } else if (S.stage === 'rest') {
-    if (S.fingerOff > LIFT) again();
   } else if (S.stage === 'go') {
     S.roundT += dt;
     S.peak = Math.max(S.peak, S.shown - S.rest);
@@ -331,12 +330,13 @@ function ruler() {
 function instruction() {
   const y = H * 0.9;
   let line = '';
-  if (S.stage === 'finger') {
+  if (S.stage === 'ready') {
+    typed(COPY.noFinger, W / 2, y - 28, W - 36, 15, INK.type, 'center');
+    line = blink() ? COPY.ready : '';
+  } else if (S.stage === 'finger') {
     if (!S.finger) line = blink() ? COPY.noFinger : '';
     else if (S.weakFor > 4) line = COPY.gently;
     else line = COPY.finding + ' ' + '.'.repeat(1 + Math.floor(S.steadyFor));
-  } else if (S.stage === 'rest') {
-    line = blink() ? COPY.ready : '';
   } else if (S.stage === 'go') {
     type(`${String(Math.floor(S.roundT)).padStart(2, '0')}s`, W - 18, y, 16, INK.type, 'right');
   } else if (S.t > 1.2) {
@@ -408,17 +408,24 @@ async function begin() {
     if (!S.cam.ok) { S.note = COPY.noCamera; return; }
     // Phones take a moment after the camera opens before they will say whether the lamp can be switched.
     await new Promise(r => setTimeout(r, 400));
-    S.lamp = hasTorch(S.cam) && await setTorch(S.cam, true);
+    S.lamp = hasTorch(S.cam);
     if (!S.lamp) S.note = COPY.noLamp;
   }
   sfx.play('paper', { volume: 0.7 });
   again();
 }
 
+// Waiting for both players: fingers on, lamp off (Mark, 2 December 2026: the lamp is on only once the game starts).
 function again() {
   pulse.reset();
   Object.assign(S, { steadyFor: 0, seen: [], rest: 0, shown: 0, over: 0, roundT: 0, peak: 0, fingerOff: 0, weakFor: 0 });
-  if (S.lamp) setTorch(S.cam, true);
+  to('ready');
+}
+
+// Both tapped: lamp on, find each resting pulse, then the duel starts by itself.
+async function start() {
+  if (S.lamp && !await setTorch(S.cam, true)) { S.lamp = false; S.note = COPY.noLamp; }
+  sfx.play('bell', { volume: 0.6 });
   to('finger');
 }
 
@@ -426,7 +433,7 @@ let busy = false;
 canvas.addEventListener('pointerdown', async () => {
   if (busy) return;
   if (S.stage === 'title') { busy = true; await begin(); busy = false; }
-  else if (S.stage === 'rest') { S.roundT = 0; S.over = 0; S.peak = 0; to('go'); sfx.play('bell', { volume: 0.9 }); }
+  else if (S.stage === 'ready') { busy = true; await start(); busy = false; }
   else if ((S.stage === 'cracked' || S.stage === 'held' || S.stage === 'lifted') && S.t > 1.2) again();
 });
 
