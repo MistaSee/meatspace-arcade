@@ -1,4 +1,4 @@
-// Egg-and-Spoon Race: walk a real distance with the phone held like a spoon.
+// Egg Drop: walk a real distance with the phone held like a spoon.
 import { COPY, pick, fill } from './copy.js';
 import { createMotion, createSound, buzz } from '../../shared/motion.js';
 import { getHall, submitScore, renderHall, rememberName, savedName } from '../../shared/hall.js';
