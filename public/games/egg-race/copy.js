@@ -1,8 +1,8 @@
-// Every word the player sees in the Egg-and-Spoon Race lives here.
+// Every word the player sees in Egg Drop lives here.
 // {curly} words are filled in by the game.
 
 export const COPY = {
-  title: 'Egg-and-Spoon Race',
+  title: 'Egg Drop',
   pitch: 'Your phone is the spoon. The egg is very much real (on screen).',
   how: [
     'Hold your phone flat in one hand, screen up, like a spoon.',
