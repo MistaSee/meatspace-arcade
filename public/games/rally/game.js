@@ -1,4 +1,3 @@
-import { drawStock } from '../../shared/stock.js';
 // Rally: one bat and ball, kept in play while the world round it keeps changing and asks
 // more of your body each time. Eight stages, each made a different way:
 //   plain   white on black. Turn the phone like a steering wheel to move the bat.
@@ -660,6 +659,19 @@ function drawCourt(solid) {
   if (S.ball.live) g.fillRect(S.ball.x - BALL / 2, S.ball.y - BALL / 2, BALL, BALL);
 }
 
+let dots = null;
+function halftone() {
+  if (dots) return dots;
+  const c = document.createElement('canvas');
+  c.width = c.height = 14;
+  const x = c.getContext('2d');
+  x.fillStyle = '#e8361c';
+  x.beginPath();
+  x.arc(7, 7, 3.4, 0, Math.PI * 2);
+  x.fill();
+  dots = g.createPattern(c, 'repeat');
+  return dots;
+}
 
 function rnd(seed) {
   const x = Math.sin(seed * 127.1) * 43758.5453;
@@ -694,13 +706,15 @@ function picture(img, x, y, size, turn = 0, sx = 1, sy = 1) {
 
 function drawComic() {
   const R = HH * 3;
-  // Yellow spot ink on worn stock. The court and speed lines retain their geometry.
+  // The page: yellow paper, red dots, and black speed lines that never sit still.
   g.fillStyle = '#ffd23c';
   g.fillRect(-R, -R, 2 * R, 2 * R);
   if (!S.lite) {
     g.save();
     g.scale(1 / unit, 1 / unit);
-    drawStock(g, 'riso-ink', -R * unit, -R * unit, 2 * R * unit, 2 * R * unit, .32);
+    g.globalAlpha = 0.5;
+    g.fillStyle = halftone();
+    g.fillRect(-R * unit, -R * unit, 2 * R * unit, 2 * R * unit);
     g.restore();
   }
   g.fillStyle = '#000';
@@ -970,7 +984,9 @@ const comicSkin = {
     g.fillRect(-4, -5, 8, 10);
     g.save();
     g.scale(1 / unit, 1 / unit);
-    drawStock(g, 'riso-ink', -4 * unit, -5 * unit, 8 * unit, 10 * unit, .32);
+    g.globalAlpha = 0.5;
+    g.fillStyle = halftone();
+    g.fillRect(-4 * unit, -5 * unit, 8 * unit, 10 * unit);
     g.restore();
   },
   ball(x, y) { picture(pictures.tomato, x, y, 0.42, S.clock * 7); },
