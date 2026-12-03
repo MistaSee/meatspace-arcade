@@ -1,3 +1,4 @@
+import { drawStock } from '../../shared/stock.js';
 // Flesh Pump: a duel fought with your own heartbeat.
 //
 // Each player rests one fingertip over the back camera and the lamp of their own phone. The lamp lights the
@@ -130,19 +131,6 @@ function resize() {
 addEventListener('resize', resize);
 resize();
 
-let grainPattern = null;
-function grain() {
-  if (grainPattern) return grainPattern;
-  const c = document.createElement('canvas'), T = 300;
-  c.width = c.height = T;
-  const x = c.getContext('2d');
-  for (let i = 0; i < 2600; i++) {
-    x.fillStyle = `rgba(${90 + Math.random() * 40},${60 + Math.random() * 30},30,${Math.random() * 0.09})`;
-    x.fillRect(Math.random() * T, Math.random() * T, 1 + Math.random() * 2, 1);
-  }
-  grainPattern = g.createPattern(c, 'repeat');
-  return grainPattern;
-}
 
 function type(str, x, y, size, colour = INK.type, align = 'left') {
   g.font = `${size}px ${TYPE}`;
@@ -199,8 +187,7 @@ const blink = () => Math.floor(S.clock * 2.2) % 2 === 0;
 function paper() {
   g.fillStyle = INK.paper;
   g.fillRect(-20, -20, W + 40, H + 40);
-  g.fillStyle = grain();
-  g.fillRect(-20, -20, W + 40, H + 40);
+  drawStock(g, 'photocopy-stock', -20, -20, W + 40, H + 40, .38);
 }
 
 function header() {

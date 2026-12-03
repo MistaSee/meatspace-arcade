@@ -1,0 +1,76 @@
+/* Physical stock around the games. No texture or transformed hit areas over
+   camera feeds, targets, countdowns, courts, drawings or active light sources. */
+:root {
+  --ma-paper: url('materials/photocopy-stock.webp');
+  --ma-fold: url('materials/folded-stock.webp');
+  --ma-riso: url('materials/riso-ink.webp');
+  --ma-ink: url('materials/screenprint-midnight.webp');
+  --ma-edge: polygon(0 .5%, 23% 0, 44% .6%, 69% 0, 100% .5%, 99.6% 34%, 100% 66%, 99.7% 100%, 76% 99.5%, 51% 100%, 22% 99.6%, 0 100%, .4% 54%);
+}
+body[data-material-game] .overlay { background: var(--ma-ink) 31% 17% / 768px repeat, #140d10; }
+body[data-material-game] .overlay.see { background: #140d10bd; }
+body[data-material-game] .overlay > .card {
+  position: relative; isolation: isolate; padding: 20px 18px 24px;
+  color: #24192a; background: none; border: 0;
+  --dim: #5e4b59; --gold: #7c164d;
+}
+body[data-material-game] .overlay > .card::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(#f4ecd978,#f4ecd978), var(--ma-paper) 17% 29% / 640px repeat, #efe7d4;
+  clip-path: var(--ma-edge); filter: drop-shadow(5px 7px 0 #0008);
+}
+body[data-material-game] :is(#ready,#intro) > .card::before {
+  background: linear-gradient(#f4ecd978,#f4ecd978), var(--ma-fold) center / 100% 100% no-repeat, #efe7d4;
+}
+body[data-material-game] .overlay > .card::after {
+  content: ''; position: absolute; top: -9px; left: 37%; width: 90px; height: 22px;
+  background: var(--ma-riso) 23% 39% / 400px, #ff6ba7; background-blend-mode: multiply;
+  clip-path: polygon(2% 5%,98% 0,100% 70%,95% 100%,0 94%,4% 44%); rotate: -4deg; pointer-events: none;
+}
+body[data-material-game] .card :is(h1,h2) { color: #24192a; -webkit-text-stroke: 0; text-shadow: 2px 2px 0 #e77b9f; }
+body[data-material-game] .card :is(.tagline,.dim,.sub-number,.warn,.carved) { color: #5e3346; text-shadow: none; }
+body[data-material-game] .card .stamp.win { color: #2c650c !important; }
+body[data-material-game] .card .big-number { color: #7c164d; -webkit-text-stroke: 0; text-shadow: none; }
+body[data-material-game] .card .primary {
+  background: var(--ma-riso) 23% 39% / 400px, #ffc93c; background-blend-mode: multiply;
+  border: 2px solid #24192a; border-radius: 0; color: #24192a; box-shadow: 3px 4px 0 #bf2a5c;
+  min-height: 44px; animation: none;
+}
+body[data-material-game] .card .quiet { color: #5e3346; border-color: #796a70; min-height: 44px; border-radius: 0; }
+body[data-material-game] .card :is(input,select) { background: #f9f0db; color: #24192a; border: 2px solid #796a70; border-radius: 0; min-height: 44px; }
+body[data-material-game] .card :is(.warn,details.how,.scroll) { background: transparent; border-color: #9c7b7b; color: #24192a; box-shadow: none; }
+body[data-material-game] .card details.how summary { color: #7c164d; }
+body[data-material-game] .hall li { background: #24192a0c; color: #24192a; border-radius: 0; border-bottom: 1px dashed #8b7681; }
+body[data-material-game] .hall :is(.pts,.rank,.what) { color: #7c164d; }
+body[data-material-game] .hall li.me { background: #e9b55d38; outline-color: #7c164d; }
+body[data-material-game] #box { background: linear-gradient(#f4ecd978,#f4ecd978), var(--ma-paper) 17% 29% / 640px repeat, #efe7d4; border-radius: 1px; }
+
+/* Safelight and listening games keep their dark stages. Only their home/end
+   labels receive stock: no bright sheet can become an unintended game signal. */
+body[data-material-game='draw-blind'] #home::after,
+body[data-material-game='searchlight'] #home::after,
+body[data-material-game='bat-and-moth'] #home::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--ma-ink) center / 768px repeat; opacity: .25;
+}
+body:is([data-material-game='draw-blind'],[data-material-game='searchlight'],[data-material-game='bat-and-moth']) #home { isolation: isolate; }
+body:is([data-material-game='draw-blind'],[data-material-game='searchlight'],[data-material-game='bat-and-moth']) #home button {
+  background-image: var(--ma-riso); background-size: 400px; background-blend-mode: multiply;
+  border-radius: 0; min-height: 44px; box-shadow: 3px 3px 0 #000;
+}
+body[data-material-game='draw-blind'] #home button:not(.quiet) { background-color: #a92720; color: #080303; }
+body[data-material-game='bat-and-moth'] #home button:not(.faint) { background-color: #cbd6d8; color: #0c2f57; border-color: #cbd6d8; }
+body[data-material-game='bat-and-moth'] #mothEnd > :is(p,div),
+body[data-material-game='searchlight'] #guardEnd > :is(p,div) {
+  background: var(--ma-ink) center/768px; padding: 8px 12px; border: 1px solid currentColor;
+}
+body[data-material-game='draw-blind'] #sheet { background: linear-gradient(#000c,#000c), var(--ma-ink) center/768px; }
+body[data-material-game] .primary:focus-visible, body[data-material-game] button:focus-visible { outline: 3px solid #e3a73d; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  body[data-material-game] .card, body[data-material-game] .card::after { rotate: none; }
+}
+@media (forced-colors: active) {
+  body[data-material-game] .overlay, body[data-material-game] .card { background: Canvas; color: CanvasText; }
+  body[data-material-game] .card::before, body[data-material-game] .card::after { display: none; }
+}
+body[data-material-game] .card .pitch { color: #24192a; }

@@ -18,7 +18,7 @@ const TO = path.resolve(process.env.TECHSAVAGE_SITE || path.join(here, '..', '..
 // Where the arcade is served from.
 const ADDRESS = 'https://techsavage.co.uk/arcade/';
 // Only games that are meant to be public. Anything not listed here stays off the site.
-const GAMES = ['rally', 'shake-duel', 'egg-race', 'goblin-king', 'draw-blind', 'nerves', 'searchlight', 'bat-and-moth'];
+const GAMES = ['rally', 'fistful', 'egg-race', 'fetchquest', 'draw-blind', 'flesh-pump', 'searchlight', 'bat-and-moth'];
 // Parts of shared/ that only the unpublished 3D games use.
 const SKIP = new Set(['ar.js']);
 
