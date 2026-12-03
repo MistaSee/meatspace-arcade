@@ -10,8 +10,8 @@ export const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 export const TESTING = new URLSearchParams(location.search).has('tick');
 
 const SHARED_ART = new URL('./art/', import.meta.url).href;
-const DUEL_ART = new URL('../games/shake-duel/art/', import.meta.url).href;
-// Where a picture lives. Shake Duel's opponents can guest in the other games as "duel/gary".
+const DUEL_ART = new URL('../games/fistful/art/', import.meta.url).href;
+// Where a picture lives. Fistful of Fireballs' opponents can guest in the other games as "duel/gary".
 export const artUrl = slug => (slug.startsWith('duel/') ? DUEL_ART + slug.slice(5) : SHARED_ART + slug) + '.webp';
 
 // A picture, with an emoji standing in if it is missing.
